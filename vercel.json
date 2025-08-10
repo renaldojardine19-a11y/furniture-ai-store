@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "buildCommand": "pnpm prisma:generate && npx prisma migrate deploy && node prisma/seed.js && pnpm build",
+  "env": {
+    "NEXT_PUBLIC_SITE_NAME": "Adrian Home & Living",
+    "VECTOR_BACKEND": "none"
+  }
+}

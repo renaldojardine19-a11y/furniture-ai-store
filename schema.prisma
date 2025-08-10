@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  priceCents  Int
+  currency    String   @default("USD")
+  widthCm     Float
+  depthCm     Float
+  heightCm    Float
+  weightKg    Float
+  materials   String
+  colors      String   // comma separated tags
+  styleTags   String   // comma separated tags
+  images      Image[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  embedding   Bytes?   // optional vector for semantic search (store raw if needed)
+}
+
+model Image {
+  id        String  @id @default(cuid())
+  url       String
+  alt       String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  order     Int     @default(0)
+}
+
+model Policy {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  title     String
+  content   String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}

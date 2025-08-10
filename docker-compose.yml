@@ -1,0 +1,23 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: furniture
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  web:
+    build: .
+    depends_on: [db]
+    environment:
+      DATABASE_URL: postgresql://app:app@db:5432/furniture
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_SITE_NAME: Adrian Home & Living
+      VECTOR_BACKEND: "none"
+    ports: ["3000:3000"]
+volumes:
+  pgdata:

@@ -1,0 +1,29 @@
+{
+  "name": "furniture-ai-store",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "seed": "node prisma/seed.js",
+    "vercel-build": "npx prisma migrate deploy && node prisma/seed.js && next build"
+  },
+  "dependencies": {
+    "ai": "3.2.34",
+    "next": "14.2.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "zod": "3.23.8",
+    "stripe": "16.6.0",
+    "@prisma/client": "5.17.0",
+    "prisma": "5.17.0",
+    "bcryptjs": "2.4.3",
+    "jsonwebtoken": "9.0.2",
+    "openai": "4.54.0",
+    "sharp": "0.33.4"
+  }
+}
